@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Мухаё, тебя кое-кто ждёт">
+<meta property="og:description" content="Маленький пушистый новогодний сюрприз">
+<title>Открытка для Мухаё</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@500;700&display=swap">
+<style>
+/* зефирные облака: персик, лаванда, небо */
+:root{--ink:#5b3f6e;--pink:#ff8fb8;--peach:#ffd9c2;--lav:#c9b6ff;--sky:#bfe6ff;--mint:#b9f0d8;--white:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--sky),#e9dcff 45%,var(--peach)) no-repeat #ffe4ee;color:var(--ink);font:500 16px/1.6 Comfortaa,system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:2;display:grid;justify-items:center;padding:66px 16px 40px;perspective:1000px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cloud{width:min(430px,100%);background:rgba(255,255,255,.93);border-radius:44px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 12px 0 rgba(160,120,200,.28),0 26px 46px rgba(120,80,160,.22);animation:boing .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes boing{from{opacity:0;transform:scale(.3) rotateX(-60deg)}}
+.cloud>*{animation:up .6s .25s cubic-bezier(.3,1.5,.5,1) backwards}
+.cloud>:nth-child(3){animation-delay:.37s}.cloud>:nth-child(4){animation-delay:.49s}.cloud>:nth-child(n+5){animation-delay:.6s}
+@keyframes up{from{opacity:0;translate:0 26px;scale:.7}}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(2.8rem,15vw,4rem);color:#e8548f;text-shadow:0 4px 0 var(--peach)}
+h2{font-size:1.7rem}
+p{margin:0}
+.note{min-height:3.2em;color:#c2447c;font-weight:700}
+button,.btn{font:700 1rem Comfortaa,system-ui,sans-serif;color:var(--ink);background:var(--white);border:0;border-radius:30px;box-shadow:0 6px 0 var(--lav),0 0 0 2px var(--lav) inset;padding:13px 20px;display:inline-flex;gap:9px;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:translate .12s,box-shadow .12s}
+button:active,.btn:active{translate:0 5px;box-shadow:0 1px 0 var(--lav),0 0 0 2px var(--lav) inset}
+:focus-visible{outline:3px solid #e8548f;outline-offset:3px}
+.pink{background:linear-gradient(#ff9fc3,#f2689d);color:#3f1030;box-shadow:0 6px 0 #c84b7d}
+.wide{width:100%}
+svg.i{width:1.3em;height:1.3em;flex:none}
+#sound{position:fixed;top:12px;right:12px;z-index:5;padding:11px;border-radius:50%}
+/* зайчик */
+#bunny{width:min(230px,66vw);background:none;box-shadow:none;padding:0;border-radius:0;animation:breathe 3s ease-in-out infinite !important;touch-action:manipulation}
+#bunny:active{translate:none;box-shadow:none}
+#bunny svg{width:100%;overflow:visible;display:block;filter:drop-shadow(0 14px 10px rgba(110,70,150,.28))}
+@keyframes breathe{50%{scale:1.04;rotate:y 14deg}}
+.jump{animation:jump .55s !important}
+@keyframes jump{40%{translate:0 -34px;scale:.94 1.08}75%{scale:1.1 .9}}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear 2.6s ease-in-out infinite}
+.ear.r{animation-delay:-1.3s}
+@keyframes ear{50%{transform:rotate(8deg)}}
+.open{display:none}.awake .open{display:inline}.awake .shut{display:none}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.opts button{padding:12px 4px}
+.dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%)}
+.opts button[aria-pressed=true]{background:var(--mint)}
+/* пузыри */
+#pool{position:relative;width:100%;height:370px;border-radius:30px;background:linear-gradient(#dff3ff,#f3e8ff);overflow:hidden}
+.bub{position:absolute;left:0;top:0;width:74px;height:74px;border-radius:50%;padding:0;font:700 1.9rem Comfortaa,system-ui,sans-serif;background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.35) 22%,rgba(255,255,255,.08) 58%,var(--c) 100%);box-shadow:inset -5px -7px 16px rgba(255,255,255,.8),0 8px 14px rgba(120,90,170,.25);will-change:transform}
+.bub:active{translate:none}
+.bub.gone{pointer-events:none;animation:burst .35s forwards}
+@keyframes burst{to{scale:1.7;opacity:0}}
+.slots{display:flex;gap:7px}
+.slots span{width:42px;height:48px;border-radius:14px;border:2px dashed var(--lav);display:grid;place-items:center;font-size:1.5rem;font-weight:700}
+.slots span.on{background:var(--peach);border-style:solid;animation:up .5s}
+/* банка */
+.jar{width:min(260px,80%);height:250px;border-radius:40px 40px 60px 60px;border:5px solid #fff;background:linear-gradient(110deg,rgba(191,230,255,.75),rgba(255,255,255,.25) 40%,rgba(201,182,255,.6));position:relative;margin-top:26px;box-shadow:0 14px 26px rgba(120,80,160,.25)}
+.jar::before{content:"";position:absolute;left:12%;right:12%;top:-32px;height:28px;border-radius:12px;background:linear-gradient(#ffb1cf,#e8689c)}
+.candy{position:absolute;width:76px;height:52px;background:none;box-shadow:none;padding:0;animation:bob 2.4s ease-in-out infinite}
+.candy:active{translate:none;box-shadow:none}
+.candy svg{width:100%;height:100%;filter:drop-shadow(0 5px 4px rgba(100,60,140,.3))}
+@keyframes bob{50%{translate:0 -9px;rotate:9deg}}
+.candy.used{visibility:hidden}
+.kind{width:100%;min-height:5.4em;display:grid;place-items:center;border-radius:24px;background:var(--peach);padding:12px;animation:turnin .7s both}
+@keyframes turnin{from{transform:rotateY(180deg);opacity:0}}
+.pick{width:100%;justify-content:flex-start;text-align:left;font-weight:500;border-radius:20px}
+.pick[aria-pressed=true]{background:var(--mint)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="sound" aria-label="Включить музыку"></button>
+<main id="stage"></main>
+<script>
+const PHONE = "992907736771";
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a,b) => a + Math.random()*(b-a);
+let timers = [], stop = () => {};
+const later = (f,ms) => timers.push(setTimeout(f,ms));
+function scene(html){ timers.forEach(clearTimeout); timers = []; stop(); stop = () => {}; $('#stage').innerHTML = `<section class="cloud">${html}</section>`; scrollTo(0,0); }
+
+/* фон и искры: спрайты рисуются один раз */
+function sprite(w,h,draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; }
+const puff = sprite(240,120,g => { for (const [x,y,r] of [[70,72,42],[120,55,52],[172,74,40],[120,80,46]]){ const q = g.createRadialGradient(x,y,0,x,y,r); q.addColorStop(0,'rgba(255,255,255,.95)'); q.addColorStop(.7,'rgba(255,255,255,.7)'); q.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = q; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } });
+const shape = (col,heart) => sprite(48,48,g => { g.translate(24,24); g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath();
+  if (heart){ g.moveTo(0,17); g.bezierCurveTo(-30,-2,-15,-24,0,-8); g.bezierCurveTo(15,-24,30,-2,0,17); }
+  else for (let i=0;i<10;i++){ const a = i*Math.PI/5, r = i%2?9:21; g[i?'lineTo':'moveTo'](Math.sin(a)*r,-Math.cos(a)*r); }
+  g.closePath(); g.stroke(); g.fill(); });
+const bits = [shape('#ff8fb8',1), shape('#ffd166'), shape('#a98bff',1), shape('#6fd3c0'), shape('#ff9f80')];
+const flake = sprite(32,32,g => { const r = g.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,'#fff'); r.addColorStop(.5,'rgba(255,255,255,.85)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0,0,32,32); });
+const sky = $('#sky'), sg = sky.getContext('2d'), fx = $('#fx'), fg = fx.getContext('2d');
+let W, H, snow = [], clouds = [], parts = [], prev = 0, look = 0, cam = 0;
+function size(){ const d = Math.min(devicePixelRatio||1,2); W = innerWidth; H = innerHeight; for (const [c,g] of [[sky,sg],[fx,fg]]){ c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0); }
+  snow = Array.from({length:calm?18:70},()=>({x:rnd(0,W),y:rnd(0,H),z:rnd(.35,1.3),p:rnd(0,7)}));
+  clouds = Array.from({length:6},(_,i)=>({x:rnd(0,W),y:H*i/6,z:rnd(.5,1.2)})); }
+addEventListener('resize',size); size();
+addEventListener('pointermove', e => { look = e.clientX/innerWidth-.5; eyes(e.clientX,e.clientY); }, {passive:true});
+addEventListener('deviceorientation', e => { if (e.gamma!=null) look = Math.max(-.5,Math.min(.5,e.gamma/45)); });
+function add(x,y,n,up=1){ for (let i=0;i<(calm?4:n) && parts.length<220;i++){ const a = rnd(0,7), v = rnd(.5,5); parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-up*2,l:1,r:rnd(0,7),s:rnd(12,26),img:bits[Math.random()*bits.length|0]}); } }
+const pop = (el,n) => { const r = el.getBoundingClientRect(); add(r.x+r.width/2,r.y+r.height/2,n); };
+addEventListener('pointerdown', e => add(e.clientX,e.clientY,6));
+function tick(t){
+  const k = prev ? Math.min((t-prev)/16.7,3) : 1; prev = t; cam += (look-cam)*.05*k;
+  sg.clearRect(0,0,W,H); fg.clearRect(0,0,W,H);
+  for (const c of clouds){ c.x += c.z*.22*k; if (c.x > W+60) c.x = -260; sg.globalAlpha = .55; sg.drawImage(puff, c.x-cam*c.z*40, c.y, 220*c.z, 110*c.z); }
+  sg.globalAlpha = 1;
+  for (const f of snow){ f.y += f.z*.8*k; f.x += Math.sin(t/900+f.p)*f.z*.6*k; if (f.y>H+20){ f.y = -20; f.x = rnd(0,W); } const s = f.z*f.z*10+4; sg.drawImage(flake, f.x-cam*f.z*55-s/2, f.y-s/2, s, s); }
+  parts = parts.filter(p => { p.x += p.vx*k; p.y += p.vy*k; p.vy += .09*k; p.r += .05*k; p.l -= .014*k; if (p.l<=0) return false;
+    const w = p.s*Math.max(.2,Math.abs(Math.cos(p.r*2))); fg.globalAlpha = p.l; fg.drawImage(p.img, p.x-w/2, p.y-p.s/2, w, p.s); return true; });
+  fg.globalAlpha = 1; requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* музыка: мягкая калимба, своя мелодия */
+let ac, loop, playing = false, step = 0;
+const tune = [76,0,79,81,79,0,74,0, 72,0,76,79,76,0,72,0, 69,72,76,0,74,0,72,0, 74,0,71,0,72,0,0,0];
+function note(m,v=.1,len=.9){ if (!ac || !m) return; const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime;
+  o.type = 'sine'; o.frequency.value = 440*2**((m-69)/12); a.gain.setValueAtTime(v,t); a.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(a).connect(ac.destination); o.start(t); o.stop(t+len); }
+function audio(){ try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); } catch(e){} }
+function music(on){ playing = on; clearInterval(loop);
+  $('#sound').innerHTML = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="18" r="3" fill="currentColor"/><path d="M10 18V4q2 4 8 5"/>${on?'':'<path d="M3 3l18 18"/>'}</svg>`;
+  $('#sound').setAttribute('aria-label', on?'Выключить музыку':'Включить музыку');
+  if (on){ audio(); loop = setInterval(()=>note(tune[step++%tune.length],.07), 260); } }
+$('#sound').onclick = () => music(!playing); music(false);
+
+/* зайчик */
+const look_ = {hat:'#ff6f9f', scarf:'#7fd8c4', extra:'bow'};
+function bunny(awake){
+  const extra = {bow:'<path d="M100 196 74 182v28Zm0 0 26-14v28Z" fill="#a98bff"/><circle cx="100" cy="196" r="7" fill="#7b5ee0"/>',
+    star:'<path d="m100 180 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd166" stroke="#d99a20" stroke-width="2"/>',
+    heart:'<path d="M100 216c-30-18-18-40 0-24 18-16 30 6 0 24Z" fill="#ff5d8f"/>'}[look_.extra];
+  return `<svg viewBox="0 0 200 250" class="${awake?'awake':''}"><defs><radialGradient id="fur" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fdf1f8"/><stop offset="1" stop-color="#d9c4e8"/></radialGradient></defs>
+  <g class="ear"><ellipse cx="68" cy="48" rx="19" ry="48" fill="url(#fur)" transform="rotate(-11 68 48)"/><ellipse cx="68" cy="50" rx="8" ry="32" fill="#ffb6d0" transform="rotate(-11 68 50)"/></g>
+  <g class="ear r"><ellipse cx="132" cy="48" rx="19" ry="48" fill="url(#fur)" transform="rotate(11 132 48)"/><ellipse cx="132" cy="50" rx="8" ry="32" fill="#ffb6d0" transform="rotate(11 132 50)"/></g>
+  <ellipse cx="100" cy="196" rx="62" ry="50" fill="url(#fur)"/><ellipse cx="68" cy="240" rx="24" ry="11" fill="url(#fur)"/><ellipse cx="132" cy="240" rx="24" ry="11" fill="url(#fur)"/>
+  <circle cx="100" cy="122" r="66" fill="url(#fur)"/>
+  <path d="M55 82Q100 30 145 82Z" fill="${look_.hat}"/><rect x="49" y="76" width="102" height="17" rx="8.500" fill="#fff" stroke="#e5d5ee" stroke-width="2"/><circle cx="100" cy="47" r="13" fill="#fff" stroke="#e5d5ee" stroke-width="2"/>
+  <g class="shut" fill="none" stroke="#4a2d5c" stroke-width="4" stroke-linecap="round"><path d="M68 120q10 8 20 0M112 120q10 8 20 0"/></g>
+  <g class="open"><g class="eye"><ellipse cx="78" cy="119" rx="9" ry="11" fill="#4a2d5c"/><circle cx="81" cy="115" r="3.500" fill="#fff"/></g><g class="eye"><ellipse cx="122" cy="119" rx="9" ry="11" fill="#4a2d5c"/><circle cx="125" cy="115" r="3.500" fill="#fff"/></g></g>
+  <ellipse cx="62" cy="141" rx="13" ry="8" fill="#ff9dbc" opacity=".6"/><ellipse cx="138" cy="141" rx="13" ry="8" fill="#ff9dbc" opacity=".6"/>
+  <path d="M94 136h12l-6 7Z" fill="#ff6f9f"/><path d="M88 148q6 8 12 0q6 8 12 0" fill="none" stroke="#4a2d5c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 168q48 26 96 0l4 18q-52 28-104 0Z" fill="${look_.scarf}"/><path d="m130 184 18 36-22 5-10-35Z" fill="${look_.scarf}"/>${extra}</svg>`;
+}
+function eyes(x,y){ const s = $('#bunny svg'); if (!s) return; const r = s.getBoundingClientRect(), dx = Math.max(-4,Math.min(4,(x-r.x-r.width/2)/40)), dy = Math.max(-3,Math.min(3,(y-r.y-r.height/2)/50)); s.querySelectorAll('.eye').forEach(e => e.setAttribute('transform',`translate(${dx} ${dy})`)); }
+const jump = () => { const b = $('#bunny'); b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); };
+
+/* 1. разбуди зайчика */
+function wake(){
+  scene(`<h1>Мухаё</h1><p>Тсс! Снежный зайчик уснул с подарком для тебя</p><button id="bunny" aria-label="Погладить зайчика">${bunny(false)}</button><p class="note" role="status">Погладь его 3 раза</p>`);
+  let n = 0;
+  $('#bunny').onclick = e => { if (n >= 3) return; if (!n) music(true); n++; jump(); note(72+n*4,.15); pop(e.currentTarget,14);
+    $('.note').textContent = ['','Ушки дрогнули','Уже открывает глазки','Проснулся! Он так рад тебе'][n];
+    if (n === 3){ $('#bunny svg').classList.add('awake'); pop(e.currentTarget,60); later(dress,2000); } };
+}
+
+/* 2. наряди зайчика */
+function dress(){
+  const sets = [['hat','Шапочка',['#ff6f9f','#6aa9ff','#a98bff']],['scarf','Шарфик',['#7fd8c4','#ffb35c','#ff8fb8']],['extra','Украшение',['bow','star','heart']]];
+  const names = {bow:'Бантик',star:'Звезда',heart:'Сердце'};
+  let n = 0;
+  scene(`<h2>Наряди зайчика к празднику</h2><div id="bunny">${bunny(true)}</div><p class="ask"></p><div class="opts"></div><button class="pink wide" id="next">Дальше</button>`);
+  function draw(){
+    const [key,title,vals] = sets[n]; $('.ask').textContent = `${title}: выбирай, что нравится`;
+    $('.opts').innerHTML = vals.map((v,i)=>`<button data-v="${v}" aria-pressed="${look_[key]===v}" aria-label="${title}, вариант ${i+1}">${key==='extra'?names[v]:`<span class="dot" style="--c:${v}"></span>`}</button>`).join('');
+    all('.opts button').forEach(b => b.onclick = () => { look_[key] = b.dataset.v; $('#bunny').innerHTML = bunny(true); all('.opts button').forEach(o => o.setAttribute('aria-pressed',o===b)); jump(); audio(); note(81,.12); pop($('#bunny'),12); });
+  }
+  draw();
+  $('#next').onclick = () => { if (++n < sets.length){ draw(); if (n === 2) $('#next').textContent = 'Зайчик готов!'; } else bubbles(); };
+}
+
+/* 3. пузыри с буквами */
+function bubbles(){
+  const name = [...'МУХАЁ'], cols = ['#ff9fc3','#8fc8ff','#c3a8ff','#8fe0c2','#ffc48f'];
+  scene(`<h2>Собери самое милое слово</h2><p>Лопай пузыри с буквами по порядку</p><div class="slots">${name.map(()=>'<span></span>').join('')}</div><div id="pool">${name.map((c,i)=>`<button class="bub" style="--c:${cols[i]}" data-i="${i}">${c}</button>`).join('')}</div><p class="note" role="status">Начни с буквы М</p>`);
+  const pool = $('#pool'), w = pool.clientWidth-74, h = pool.clientHeight-74;
+  const b = all('.bub').map((el,i) => ({el, x:w*((i*2)%5)/4, y:rnd(0,h), vx:rnd(.5,1)*(i%2?1:-1), vy:rnd(.4,.9)*(i%3?1:-1)}));
+  let n = 0, id, before = 0;
+  function move(t){ const k = before ? Math.min((t-before)/16.7,3) : 1; before = t;
+    for (const o of b){ o.x += o.vx*k; o.y += o.vy*k; if (o.x<0||o.x>w){ o.vx *= -1; o.x = Math.max(0,Math.min(w,o.x)); } if (o.y<0||o.y>h){ o.vy *= -1; o.y = Math.max(0,Math.min(h,o.y)); }
+      o.el.style.transform = `translate3d(${o.x}px,${o.y}px,0)`; }
+    id = requestAnimationFrame(move); }
+  id = requestAnimationFrame(move); stop = () => cancelAnimationFrame(id);
+  b.forEach(({el}) => el.onpointerdown = el.onclick = () => {
+    if (+el.dataset.i !== n){ if (!el.classList.contains('gone')) $('.note').textContent = `Сейчас нужна буква ${name[n]}`; return; }
+    el.classList.add('gone'); pop(el,22); audio(); note([72,74,76,79,84][n],.16);
+    const s = all('.slots span')[n]; s.textContent = name[n]; s.classList.add('on'); n++;
+    $('.note').textContent = n < name.length ? `Дальше буква ${name[n]}` : 'Мухаё! Самое милое слово на свете';
+    if (n === name.length) later(()=>test(0,[]),2000);
+  });
+}
+
+/* 4. какая ты сладость */
+const qs = [
+ ['Идеальный зимний вечер это',['Плед и тёплый чай','Прогулка под снегом','Весёлые гости дома']],
+ ['Какой подарок тебя порадует?',['Что-то уютное','Что-то блестящее','Что-то смешное']],
+ ['Что ты делаешь, когда счастлива?',['Тихо улыбаюсь','Танцую','Смеюсь на весь дом']]
+];
+const sweets = [['Ты зефирка','Мягкая, нежная, и рядом с тобой всем спокойно.'],['Ты звёздное печенье','Яркая, и с тобой любой день похож на праздник.'],['Ты клубничная карамелька','Весёлая, и от твоего смеха всем теплее.']];
+function test(n,got){
+  const [q,opts] = qs[n];
+  scene(`<h2>Какая ты новогодняя сладость?</h2><p><b>${q}</b></p>${opts.map((o,i)=>`<button class="wide" data-i="${i}">${o}</button>`).join('')}<p class="note">${n+1} из 3</p>`);
+  all('.cloud button').forEach(b => b.onclick = () => { all('.cloud button').forEach(o=>o.onclick=null); b.classList.add('pink'); got.push(+b.dataset.i); audio(); note(79,.13); pop(b,20);
+    later(() => n < 2 ? test(n+1,got) : result(got),800); });
+}
+function result(got){
+  const best = [0,1,2].sort((a,b)=>got.filter(v=>v===b).length - got.filter(v=>v===a).length)[0];
+  scene(`<p>Результат готов</p><h2>${sweets[best][0]}</h2><div id="bunny">${bunny(true)}</div><p class="kind">${sweets[best][1]}</p><button class="pink wide" id="next">Зайчик несёт подарок</button>`);
+  pop($('#bunny'),50); $('#next').onclick = jar;
+}
+
+/* 5. баночка тёплых слов */
+const words = ['У тебя самая добрая улыбка. Пусть в 2027 году поводов для неё будет много.','С тобой даже обычный день становится уютнее.','Пусть всё, о чём ты мечтаешь, потихоньку сбывается.','Ты моя любимая сестрёнка, и я тобой очень дорожу.','С Новым годом, Мухаё! Будь здорова и счастлива.'];
+function jar(){
+  const spots = [[14,150],[125,168],[68,108],[20,48],[134,62]], cols = ['#ff8fb8','#8fc8ff','#ffd166','#8fe0c2','#c3a8ff'];
+  scene(`<h2>Баночка тёплых слов</h2><p>Достань все пять конфет</p><div class="jar">${spots.map(([x,y],i)=>`<button class="candy" data-i="${i}" aria-label="Конфета ${i+1}" style="left:${x/230*100}%;top:${y}px;animation-delay:${-i*.5}s"><svg viewBox="0 0 80 54"><path d="M22 27 3 12q6 15 0 30Zm36 0 19-15q-6 15 0 30Z" fill="${cols[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="27" r="22" fill="${cols[i]}" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="18" rx="9" ry="5" fill="#fff" opacity=".75" transform="rotate(-35 32 18)"/></svg></button>`).join('')}</div><p class="kind" aria-live="polite">Нажми на любую конфету</p><button class="pink wide" id="answer" hidden>Дать ответ</button>`);
+  let n = 0;
+  all('.candy').forEach(c => c.onclick = () => { if (c.classList.contains('used')) return; pop(c,26); c.classList.add('used'); audio(); note(74+n*3,.16,1.4);
+    const box = $('.kind'); box.textContent = words[n++]; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+    if (n === 5){ $('#answer').hidden = false; for (let i=0;i<7;i++) later(()=>add(rnd(W*.15,W*.85),rnd(H*.1,H*.5),30),i*350); } });
+  $('#answer').onclick = reply;
+}
+
+/* 6. ответ */
+const answers = ['Зайчик такой милый! Спасибо тебе за открытку, я очень рада. С Новым годом!','Я всю баночку открыла и улыбаюсь. Люблю тебя, спасибо!','Самый милый сюрприз! Пусть и у тебя всё будет хорошо в новом году.'];
+const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+function reply(){
+  scene(`<h2>Напиши мне ответ</h2><div id="bunny">${bunny(true)}</div>${answers.map((a,i)=>`<button class="pick" aria-pressed="${!i}" data-i="${i}">${a}</button>`).join('')}<a class="btn pink wide" id="wa" target="_blank" rel="noopener" href="${wa(answers[0])}">Отправить в WhatsApp</a><p>Текст уже будет вписан, останется нажать отправку.</p><button id="again">Ещё раз к зайчику</button>`);
+  all('.pick').forEach(b => b.onclick = () => { all('.pick').forEach(o => o.setAttribute('aria-pressed',o===b)); $('#wa').href = wa(answers[b.dataset.i]); jump(); });
+  $('#wa').onclick = () => add(W/2,H*.6,70);
+  $('#again').onclick = wake;
+}
+wake();
+</script>
+</body>
+</html>
