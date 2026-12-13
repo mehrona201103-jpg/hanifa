@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Мухаё, тебя кое-кто ждёт">
-<meta property="og:description" content="Маленький пушистый новогодний сюрприз">
+<meta property="og:description" content="Новогоднее поздравление для любимой старшей сестры">
 <title>Открытка для Мухаё</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@500;700&display=swap">
 <style>
@@ -153,7 +153,7 @@ const jump = () => { const b = $('#bunny'); b.classList.remove('jump'); void b.o
 
 /* 1. разбуди зайчика */
 function wake(){
-  scene(`<h1>Мухаё</h1><p>Тсс! Снежный зайчик уснул с подарком для тебя</p><button id="bunny" aria-label="Погладить зайчика">${bunny(false)}</button><p class="note" role="status">Погладь его 3 раза</p>`);
+  scene(`<h1>Мухаё</h1><p>Снежный зайчик нёс тебе поздравление и задремал</p><button id="bunny" aria-label="Погладить зайчика">${bunny(false)}</button><p class="note" role="status">Погладь его 3 раза</p>`);
   let n = 0;
   $('#bunny').onclick = e => { if (n >= 3) return; if (!n) music(true); n++; jump(); note(72+n*4,.15); pop(e.currentTarget,14);
     $('.note').textContent = ['','Ушки дрогнули','Уже открывает глазки','Проснулся! Он так рад тебе'][n];
@@ -165,7 +165,7 @@ function dress(){
   const sets = [['hat','Шапочка',['#ff6f9f','#6aa9ff','#a98bff']],['scarf','Шарфик',['#7fd8c4','#ffb35c','#ff8fb8']],['extra','Украшение',['bow','star','heart']]];
   const names = {bow:'Бантик',star:'Звезда',heart:'Сердце'};
   let n = 0;
-  scene(`<h2>Наряди зайчика к празднику</h2><div id="bunny">${bunny(true)}</div><p class="ask"></p><div class="opts"></div><button class="pink wide" id="next">Дальше</button>`);
+  scene(`<h2>Помоги зайчику нарядиться</h2><div id="bunny">${bunny(true)}</div><p>У тебя отличный вкус, ему нужен твой совет</p><p class="ask"></p><div class="opts"></div><button class="pink wide" id="next">Дальше</button>`);
   function draw(){
     const [key,title,vals] = sets[n]; $('.ask').textContent = `${title}: выбирай, что нравится`;
     $('.opts').innerHTML = vals.map((v,i)=>`<button data-v="${v}" aria-pressed="${look_[key]===v}" aria-label="${title}, вариант ${i+1}">${key==='extra'?names[v]:`<span class="dot" style="--c:${v}"></span>`}</button>`).join('');
@@ -178,7 +178,7 @@ function dress(){
 /* 3. пузыри с буквами */
 function bubbles(){
   const name = [...'МУХАЁ'], cols = ['#ff9fc3','#8fc8ff','#c3a8ff','#8fe0c2','#ffc48f'];
-  scene(`<h2>Собери самое милое слово</h2><p>Лопай пузыри с буквами по порядку</p><div class="slots">${name.map(()=>'<span></span>').join('')}</div><div id="pool">${name.map((c,i)=>`<button class="bub" style="--c:${cols[i]}" data-i="${i}">${c}</button>`).join('')}</div><p class="note" role="status">Начни с буквы М</p>`);
+  scene(`<h2>Собери имя, которое мне дорого</h2><p>Лопай пузыри с буквами по порядку</p><div class="slots">${name.map(()=>'<span></span>').join('')}</div><div id="pool">${name.map((c,i)=>`<button class="bub" style="--c:${cols[i]}" data-i="${i}">${c}</button>`).join('')}</div><p class="note" role="status">Начни с буквы М</p>`);
   const pool = $('#pool'), w = pool.clientWidth-74, h = pool.clientHeight-74;
   const b = all('.bub').map((el,i) => ({el, x:w*((i*2)%5)/4, y:rnd(0,h), vx:rnd(.5,1)*(i%2?1:-1), vy:rnd(.4,.9)*(i%3?1:-1)}));
   let n = 0, id, before = 0;
@@ -191,7 +191,7 @@ function bubbles(){
     if (+el.dataset.i !== n){ if (!el.classList.contains('gone')) $('.note').textContent = `Сейчас нужна буква ${name[n]}`; return; }
     el.classList.add('gone'); pop(el,22); audio(); note([72,74,76,79,84][n],.16);
     const s = all('.slots span')[n]; s.textContent = name[n]; s.classList.add('on'); n++;
-    $('.note').textContent = n < name.length ? `Дальше буква ${name[n]}` : 'Мухаё! Самое милое слово на свете';
+    $('.note').textContent = n < name.length ? `Дальше буква ${name[n]}` : 'Мухаё. Моя дорогая старшая сестра';
     if (n === name.length) later(()=>test(0,[]),2000);
   });
 }
@@ -202,10 +202,10 @@ const qs = [
  ['Какой подарок тебя порадует?',['Что-то уютное','Что-то блестящее','Что-то смешное']],
  ['Что ты делаешь, когда счастлива?',['Тихо улыбаюсь','Танцую','Смеюсь на весь дом']]
 ];
-const sweets = [['Ты зефирка','Мягкая, нежная, и рядом с тобой всем спокойно.'],['Ты звёздное печенье','Яркая, и с тобой любой день похож на праздник.'],['Ты клубничная карамелька','Весёлая, и от твоего смеха всем теплее.']];
+const sweets = [['Ты как тёплый дом','Рядом с тобой спокойно, и всегда знаешь, что тебя выслушают и поймут.'],['Ты как путеводная звезда','С тебя хочется брать пример. Ты светишь и помогаешь не сбиться с дороги.'],['Ты как солнце зимой','Твоя радость согревает всю семью.']];
 function test(n,got){
   const [q,opts] = qs[n];
-  scene(`<h2>Какая ты новогодняя сладость?</h2><p><b>${q}</b></p>${opts.map((o,i)=>`<button class="wide" data-i="${i}">${o}</button>`).join('')}<p class="note">${n+1} из 3</p>`);
+  scene(`<h2>Какое тепло ты даришь?</h2><p><b>${q}</b></p>${opts.map((o,i)=>`<button class="wide" data-i="${i}">${o}</button>`).join('')}<p class="note">${n+1} из 3</p>`);
   all('.cloud button').forEach(b => b.onclick = () => { all('.cloud button').forEach(o=>o.onclick=null); b.classList.add('pink'); got.push(+b.dataset.i); audio(); note(79,.13); pop(b,20);
     later(() => n < 2 ? test(n+1,got) : result(got),800); });
 }
@@ -216,7 +216,7 @@ function result(got){
 }
 
 /* 5. баночка тёплых слов */
-const words = ['У тебя самая добрая улыбка. Пусть в 2027 году поводов для неё будет много.','С тобой даже обычный день становится уютнее.','Пусть всё, о чём ты мечтаешь, потихоньку сбывается.','Ты моя любимая сестрёнка, и я тобой очень дорожу.','С Новым годом, Мухаё! Будь здорова и счастлива.'];
+const words = ['Мне очень повезло, что у меня есть такая старшая сестра, как ты.','Спасибо за твою заботу и добрые советы. Я их очень ценю.','Ты для меня пример, и я тебя глубоко уважаю.','Пусть в новом году о тебе заботятся так же тепло, как ты заботишься о других.','С Новым 2027 годом, Мухаё! Здоровья тебе, счастья и исполнения желаний.'];
 function jar(){
   const spots = [[14,150],[125,168],[68,108],[20,48],[134,62]], cols = ['#ff8fb8','#8fc8ff','#ffd166','#8fe0c2','#c3a8ff'];
   scene(`<h2>Баночка тёплых слов</h2><p>Достань все пять конфет</p><div class="jar">${spots.map(([x,y],i)=>`<button class="candy" data-i="${i}" aria-label="Конфета ${i+1}" style="left:${x/230*100}%;top:${y}px;animation-delay:${-i*.5}s"><svg viewBox="0 0 80 54"><path d="M22 27 3 12q6 15 0 30Zm36 0 19-15q-6 15 0 30Z" fill="${cols[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="27" r="22" fill="${cols[i]}" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="18" rx="9" ry="5" fill="#fff" opacity=".75" transform="rotate(-35 32 18)"/></svg></button>`).join('')}</div><p class="kind" aria-live="polite">Нажми на любую конфету</p><button class="pink wide" id="answer" hidden>Дать ответ</button>`);
@@ -228,7 +228,7 @@ function jar(){
 }
 
 /* 6. ответ */
-const answers = ['Зайчик такой милый! Спасибо тебе за открытку, я очень рада. С Новым годом!','Я всю баночку открыла и улыбаюсь. Люблю тебя, спасибо!','Самый милый сюрприз! Пусть и у тебя всё будет хорошо в новом году.'];
+const answers = ['Спасибо тебе за такую милую открытку! Мне очень приятно. С Новым годом!','Открыла все конфеты и растрогалась. Спасибо, что так обо мне думаешь. Люблю тебя!','Какая красота! Спасибо, родная душа. Пусть и у тебя всё будет хорошо в новом году.'];
 const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 function reply(){
   scene(`<h2>Напиши мне ответ</h2><div id="bunny">${bunny(true)}</div>${answers.map((a,i)=>`<button class="pick" aria-pressed="${!i}" data-i="${i}">${a}</button>`).join('')}<a class="btn pink wide" id="wa" target="_blank" rel="noopener" href="${wa(answers[0])}">Отправить в WhatsApp</a><p>Текст уже будет вписан, останется нажать отправку.</p><button id="again">Ещё раз к зайчику</button>`);
