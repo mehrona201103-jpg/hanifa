@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1030">
+<meta property="og:title" content="Ханифа, тебе письмо">
+<meta property="og:description" content="Новогодняя открытка для тебя">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff5d8f' d='M12 21C5 16 2 12.5 2 8.5A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 10 2.5C22 12.5 19 16 12 21Z'/%3E%3C/svg%3E">
+<title>Открытка для Ханифы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito:wght@400;700&display=swap">
+<style>
+/* один экран = одна сцена зимней ночи */
+:root{--night:#0b1030;--plum:#3a1650;--snow:#f6f3ff;--rose:#ff5d8f;--gold:#ffd27a;--pine:#1f8a70;--glass:rgba(255,255,255,.08);color-scheme:dark;
+--script:'Marck Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--plum),var(--night) 65%) fixed var(--night);color:var(--snow);font:16px/1.55 var(--sans);overflow-x:hidden}
+canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:5}
+main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding-block:64px 40px;padding-inline:16px}
+.scene{width:min(440px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;animation:enter .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes enter{from{opacity:0;transform:translateY(40px) scale(.92)}}
+h1,h2{margin:0;font-weight:400;text-wrap:balance}
+h1{font:400 clamp(3.4rem,18vw,5.6rem)/1.1 var(--script);background:linear-gradient(100deg,var(--gold),#fff 30%,var(--rose) 60%,var(--gold));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding:0 8px}
+@keyframes shine{to{background-position:-250% 0}}
+h2{font:600 2rem/1.2 var(--serif)}
+p{margin:0}.muted{opacity:.75}
+svg.i{width:1.3em;height:1.3em;flex:none}
+button,.btn{font:700 1rem var(--sans);color:var(--snow);border:1px solid rgba(255,255,255,.18);background:var(--glass);border-radius:40px;padding:13px 24px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+button:hover,.btn:hover{transform:translateY(-2px)}button:active,.btn:active{transform:scale(.95)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.primary{background:linear-gradient(120deg,var(--rose),#c9347c);border-color:transparent;box-shadow:0 8px 30px rgba(255,93,143,.45);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 8px 48px rgba(255,93,143,.85)}}
+#sound{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:8;padding:11px}
+#steps{position:fixed;top:calc(env(safe-area-inset-top,0px) + 24px);left:16px;z-index:8;display:flex;gap:7px}
+#steps i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);transition:.4s}
+#steps i.on{background:var(--gold);box-shadow:0 0 10px var(--gold);width:22px;border-radius:9px}
+/* конверт */
+#env{position:relative;width:min(320px,90vw);aspect-ratio:3/2;margin-top:44px;border:0;background:none;padding:0;border-radius:14px;animation:float 3.4s ease-in-out infinite;perspective:900px}
+#env:hover{transform:none}
+@keyframes float{50%{translate:0 -12px;rotate:1.5deg}}
+#env>span{position:absolute;inset:0;display:block;border-radius:14px}
+.back{background:#8d2457}
+.paper{inset:8% 7% !important;background:#fff6ee;color:var(--plum);font:400 2rem var(--script);padding-top:18px;transition:transform .9s .5s cubic-bezier(.3,1.4,.5,1);z-index:1}
+.front{z-index:2;background:linear-gradient(160deg,#e14f86,#b52d6c);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -30px 60px rgba(0,0,0,.18)}
+.flap{z-index:3;background:linear-gradient(#f46a9c,#cf3f7b);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.seal{inset:auto !important;left:calc(50% - 34px) !important;top:calc(58% - 34px) !important;width:68px;height:68px;border-radius:50% !important;z-index:4;background:radial-gradient(circle at 35% 30%,#ffe7b0,#d99a35);display:grid !important;place-items:center;color:#8d2457;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:.4s}
+.seal svg{width:36px;height:36px;animation:beat 1.2s infinite}
+@keyframes beat{15%,45%{transform:scale(1.22)}30%{transform:scale(1)}}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0;transform:scale(2.4)}
+#env.open .paper{transform:translateY(-52%)}
+/* загадки */
+.riddle{background:var(--glass);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:26px 20px;width:100%;display:flex;flex-direction:column;gap:12px;animation:enter .6s both}
+.riddle q{font:italic 500 1.55rem/1.35 var(--serif);display:block;margin-bottom:6px}
+.riddle button{width:100%}
+.riddle button.no{animation:shake .45s;background:rgba(0,0,0,.3);opacity:.55}
+.riddle button.yes{background:var(--pine);border-color:#7fe3c5;animation:pop .5s}
+@keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+@keyframes pop{45%{transform:scale(1.08)}}
+.hint{min-height:1.6em;color:var(--gold)}
+/* игры */
+#catch{width:100%;height:min(56vh,460px);border-radius:28px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.14);touch-action:none;cursor:ew-resize;display:block}
+.meter{width:100%;height:12px;border-radius:9px;background:var(--glass);overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
+#sky-map{width:100%;max-height:56vh;touch-action:manipulation;overflow:visible}
+#sky-map .st{cursor:pointer}
+#sky-map .st text{font:700 11px var(--sans);fill:var(--night);pointer-events:none}
+#sky-map .st path{fill:var(--snow);transition:fill .3s;filter:drop-shadow(0 0 5px #fff8)}
+#sky-map .st.done path{fill:var(--gold)}
+#sky-map .st.next path{fill:var(--rose);animation:beat 1s infinite;transform-box:fill-box;transform-origin:center}
+#sky-map line{stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:200;animation:draw .6s both}
+@keyframes draw{from{stroke-dashoffset:200}}
+#heartfill{fill:var(--rose);opacity:0;transition:opacity 1.2s}
+#heartfill.on{opacity:.6}
+/* финал */
+#tree{width:min(230px,62vw);overflow:visible}
+#tree .lamp{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+#tree .top{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.letter{font:italic 500 1.4rem/1.5 var(--serif);min-height:12em;white-space:pre-line}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;font-variant-numeric:tabular-nums}
+.count div{background:var(--glass);border-radius:16px;padding:8px 2px}
+.count b{display:block;font:600 1.8rem var(--serif);color:var(--gold)}
+.count span{font-size:.75rem;opacity:.7}
+.picks{display:flex;flex-direction:column;gap:8px;width:100%}
+.picks button{border-radius:18px;font-weight:400;text-align:left;justify-content:flex-start}
+.picks button[aria-pressed=true]{border-color:var(--rose);background:rgba(255,93,143,.22)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12.5 2 8.5A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 10 2.5C22 12.500 19 16 12 21Z"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 6 2 9 3s3 4 3 4Zm0 0c5 0 6-5 3-4s-3 4-3 4Z"/></symbol>
+<symbol id="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13M3 3l18 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path fill="currentColor" d="M2 21 23 12 2 3l1 7 12 2-12 2z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+<symbol id="again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 3v5h5"/></symbol>
+</svg>
+
+<canvas id="sky" class="layer" aria-hidden="true"></canvas>
+<canvas id="fx" class="layer" aria-hidden="true"></canvas>
+<div id="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<button id="sound" aria-label="Включить музыку" aria-pressed="false"><svg class="i"><use href="#mute"/></svg></button>
+<main id="stage"></main>
+
+<script>
+/* Номер WhatsApp, на который придёт ответ. */
+const PHONE = "992907736771";
+
+const $ = s => document.querySelector(s), stage = $('#stage');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a,b) => a + Math.random()*(b-a);
+const icon = n => `<svg class="i"><use href="#${n}"/></svg>`;
+let cleanup = () => {};
+
+function scene(step, html){
+  cleanup(); cleanup = () => {};
+  stage.innerHTML = `<section class="scene">${html}</section>`;
+  document.querySelectorAll('#steps i').forEach((d,i)=>d.classList.toggle('on', i===step));
+  scrollTo(0,0);
+}
+
+/* снег, звёзды, искры и салют */
+const sky = $('#sky'), sg = sky.getContext('2d'), fx = $('#fx'), fg = fx.getContext('2d');
+let W, H, flakes = [], stars = [], parts = [], rockets = [], show = false;
+function resize(){
+  const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight;
+  for (const c of [sky,fx]){ c.width = W*d; c.height = H*d; c.getContext('2d').setTransform(d,0,0,d,0,0); }
+  flakes = Array.from({length: calm?30:110}, () => ({x:rnd(0,W), y:rnd(0,H), r:rnd(1,4.5), v:rnd(.3,1.4), p:rnd(0,6)}));
+  stars = Array.from({length:90}, () => ({x:rnd(0,W), y:rnd(0,H*.7), r:rnd(.4,1.4), p:rnd(0,6)}));
+}
+addEventListener('resize', resize); resize();
+function flake(g,f){
+  g.beginPath();
+  if (f.r < 3){ g.arc(f.x,f.y,f.r,0,7); g.fill(); return; }
+  for (let i=0;i<3;i++){ const a = i*Math.PI/3 + f.p/3; g.moveTo(f.x-Math.cos(a)*f.r*1.8, f.y-Math.sin(a)*f.r*1.8); g.lineTo(f.x+Math.cos(a)*f.r*1.8, f.y+Math.sin(a)*f.r*1.8); }
+  g.stroke();
+}
+function heartPath(g,x,y,s){
+  g.beginPath(); g.moveTo(x,y+s*.8);
+  g.bezierCurveTo(x-s*1.4,y-s*.1,x-s*.7,y-s*1.1,x,y-s*.35);
+  g.bezierCurveTo(x+s*.7,y-s*1.1,x+s*1.4,y-s*.1,x,y+s*.8); g.fill();
+}
+const colors = ['#ff5d8f','#ffd27a','#ffffff','#7fe3c5','#b79cff'];
+function burst(x,y,n=40,hearts=false){
+  if (calm) n = 8;
+  const c = colors[Math.random()*colors.length|0];
+  for (let i=0;i<n;i++){ const a = rnd(0,7), v = rnd(1,6);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:1,c:hearts?colors[i%3]:c,h:hearts,s:rnd(4,9)}); }
+}
+let last = 0;
+function loop(t){
+  sg.clearRect(0,0,W,H);
+  sg.fillStyle = '#fff';
+  for (const s of stars){ sg.globalAlpha = .35+.35*Math.sin(t/600+s.p); sg.beginPath(); sg.arc(s.x,s.y,s.r,0,7); sg.fill(); }
+  sg.globalAlpha = .75; sg.strokeStyle = '#fff'; sg.lineWidth = 1;
+  for (const f of flakes){ f.y += f.v; f.x += Math.sin(t/900+f.p)*.5; if (f.y>H+9){ f.y=-9; f.x=rnd(0,W); } flake(sg,f); }
+  fg.clearRect(0,0,W,H);
+  if (show && !calm && t-last > 650){ last = t; rockets.push({x:rnd(W*.1,W*.9), y:H, to:rnd(H*.08,H*.45)}); }
+  rockets = rockets.filter(r => { r.y -= 9; fg.fillStyle='#ffd27a'; fg.fillRect(r.x,r.y,2.5,12); if (r.y<r.to){ burst(r.x,r.y,55,Math.random()<.35); pop(); return false; } return true; });
+  parts = parts.filter(p => {
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.07; p.vx*=.98; p.life-=.014; if (p.life<=0) return false;
+    fg.globalAlpha = p.life; fg.fillStyle = p.c;
+    if (p.h) heartPath(fg,p.x,p.y,p.s); else { fg.beginPath(); fg.arc(p.x,p.y,p.s/3.2,0,7); fg.fill(); }
+    return true;
+  });
+  fg.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+addEventListener('pointerdown', e => burst(e.clientX,e.clientY,7,true));
+
+/* музыка: собственная мелодия колокольчиков */
+let ac, timer, playing = false, step = 0;
+const tune = [72,76,79,84,83,79,76,79, 69,72,76,81,79,76,72,76, 65,69,72,77,76,72,69,72, 67,71,74,79,77,74,71,74];
+function bell(m, vol=.07, len=1.4){
+  if (!ac || !playing) return;
+  const f = 440*Math.pow(2,(m-69)/12), t = ac.currentTime;
+  [[1,1],[2.01,.3]].forEach(([k,a]) => { const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f*k; g.gain.setValueAtTime(vol*a,t); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len); });
+}
+const pop = () => bell(96, .02, .3);
+function music(on){
+  playing = on; clearInterval(timer);
+  $('#sound').innerHTML = icon(on?'note':'mute');
+  $('#sound').setAttribute('aria-pressed', on); $('#sound').setAttribute('aria-label', on?'Выключить музыку':'Включить музыку');
+  if (!on) return;
+  try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); } catch(e){ return; }
+  timer = setInterval(() => { bell(tune[step%tune.length]); if (step%8===0) bell(tune[step%tune.length]-24,.09,2.6); step++; }, 330);
+}
+$('#sound').onclick = () => music(!playing);
+
+/* 1. конверт */
+function intro(){
+  show = false;
+  scene(0, `<h1>Ханифа</h1><p>Тебе пришло новогоднее письмо</p>
+    <button id="env" aria-label="Открыть письмо"><span class="back"></span><span class="paper">для тебя</span><span class="front"></span><span class="flap"></span><span class="seal">${icon('heart')}</span></button>
+    <p class="muted">Нажми на сердечко, чтобы открыть</p>`);
+  $('#env').onclick = e => {
+    const el = e.currentTarget; if (el.classList.contains('open')) return;
+    el.classList.add('open'); music(true);
+    const r = el.getBoundingClientRect(); burst(r.x+r.width/2, r.y+r.height/2, 70, true);
+    setTimeout(() => riddle(0), 2400);
+  };
+}
+
+/* 2. загадки */
+const riddles = [
+  {q:'Белый и тихий, прилетает с неба и тает у тебя на ресницах. Что это?', a:['Пух','Снег','Звезда'], ok:1, hint:'Он идёт, но ног у него нет'},
+  {q:'Его не купить и не спрятать в коробку, но это лучший подарок в новогоднюю ночь. Что это?', a:['Мандарин','Гирлянда','Любовь'], ok:2, hint:'Это то, что живёт в сердце'},
+  {q:'Кто украшает мой мир ярче любой ёлки?', a:['Салют','Ханифа','Луна'], ok:1, hint:'Посмотри в зеркало'}
+];
+function riddle(n){
+  const r = riddles[n];
+  scene(1, `<h2>Загадка ${n+1} из ${riddles.length}</h2><div class="riddle"><q>${r.q}</q>${r.a.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}<p class="hint" role="status"></p></div>`);
+  let solved = false;
+  stage.querySelectorAll('.riddle button').forEach(b => b.onclick = () => {
+    if (solved) return;
+    if (+b.dataset.i !== r.ok){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('.hint').textContent = 'Подсказка: ' + r.hint; bell(55,.1,.5); return; }
+    solved = true; b.classList.add('yes'); $('.hint').textContent = 'Правильно, умница!';
+    const q = b.getBoundingClientRect(); burst(q.x+q.width/2,q.y,50,true); bell(84,.12);
+    setTimeout(() => n+1 < riddles.length ? riddle(n+1) : catchGame(), 1300);
+  });
+}
+
+/* 3. поймай сердечки */
+function catchGame(){
+  const GOAL = 12;
+  scene(2, `<h2>Поймай моё сердце</h2><p>Води пальцем и собери ${GOAL} сердечек в подарок</p><div class="meter"><b></b></div><canvas id="catch" tabindex="0" aria-label="Игра: двигай подарок пальцем или стрелками и лови сердечки"></canvas><p class="hint" role="status">Поймано 0 из ${GOAL}</p>`);
+  const c = $('#catch'), g = c.getContext('2d'), d = Math.min(devicePixelRatio||1,2);
+  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0);
+  let x = w/2, got = 0, items = [], tick = 0, id;
+  const move = e => { const r = c.getBoundingClientRect(); x = Math.max(36, Math.min(w-36, e.clientX-r.left)); };
+  c.onpointermove = c.onpointerdown = move;
+  c.onkeydown = e => { if (e.key==='ArrowLeft') x = Math.max(36,x-30); if (e.key==='ArrowRight') x = Math.min(w-36,x+30); e.preventDefault(); };
+  function frame(){
+    g.clearRect(0,0,w,h);
+    if (tick++ % 38 === 0) items.push({x:rnd(24,w-24), y:-20, v:rnd(2,3.4), s:rnd(12,18), p:rnd(0,6)});
+    items = items.filter(o => {
+      o.y += o.v; o.x += Math.sin(tick/25+o.p)*.6;
+      g.fillStyle = '#ff5d8f'; g.shadowColor = '#ff5d8f'; g.shadowBlur = 16; heartPath(g,o.x,o.y,o.s); g.shadowBlur = 0;
+      if (o.y > h-62 && o.y < h-24 && Math.abs(o.x-x) < 46){
+        got++; bell(72+got,.1,.7); const r = c.getBoundingClientRect(); burst(r.x+o.x, r.y+o.y, 16, true);
+        $('.meter b').style.width = Math.min(100,got/GOAL*100)+'%'; $('.hint').textContent = `Поймано ${Math.min(got,GOAL)} из ${GOAL}`;
+        return false;
+      }
+      return o.y < h+30;
+    });
+    g.fillStyle = '#1f8a70'; g.fillRect(x-34,h-46,68,38);
+    g.fillStyle = '#2aa888'; g.fillRect(x-40,h-54,80,13);
+    g.fillStyle = '#ffd27a'; g.fillRect(x-5,h-54,10,46);
+    g.strokeStyle = '#ffd27a'; g.lineWidth = 5; g.beginPath(); g.ellipse(x-11,h-60,11,6,.5,0,7); g.moveTo(x+22,h-60); g.ellipse(x+11,h-60,11,6,-.5,0,7); g.stroke();
+    if (got >= GOAL){ $('.hint').textContent = 'Моё сердце теперь у тебя'; const t = setTimeout(constellation, 1500); cleanup = () => clearTimeout(t); return; }
+    id = requestAnimationFrame(frame);
+  }
+  id = requestAnimationFrame(frame);
+  cleanup = () => cancelAnimationFrame(id);
+}
+
+/* 4. созвездие */
+const pts = [[150,85],[190,45],[245,45],[275,95],[235,170],[150,255],[65,170],[25,95],[55,45],[110,45]];
+const star = (x,y,R) => 'M' + Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2, r=i%2?R*.62:R; return (x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1)}).join('L') + 'Z';
+function constellation(){
+  scene(3, `<h2>Зажги наше созвездие</h2><p>Нажимай на звёзды по порядку, от 1 до ${pts.length}</p>
+    <svg id="sky-map" viewBox="0 0 300 285"><path id="heartfill" d="M${pts.map(p=>p.join(' ')).join('L')}Z"/><g id="lines"></g>${pts.map(([x,y],i)=>`<g class="st${i?'':' next'}" data-i="${i}" tabindex="0" role="button" aria-label="Звезда ${i+1}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><path d="${star(x,y,17)}"/><text x="${x}" y="${y+4}" text-anchor="middle">${i+1}</text></g>`).join('')}</svg>
+    <p class="hint" role="status">Начни с розовой звезды</p>`);
+  let n = 0;
+  const all = [...stage.querySelectorAll('.st')];
+  const line = (a,b) => $('#lines').insertAdjacentHTML('beforeend', `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`);
+  all.forEach(el => {
+    el.onclick = () => {
+      if (+el.dataset.i !== n) return;
+      el.classList.remove('next'); el.classList.add('done'); if (n) line(pts[n-1],pts[n]); bell(72+n*2,.11);
+      const r = el.getBoundingClientRect(); burst(r.x+r.width/2,r.y+r.height/2,18);
+      n++; $('.hint').textContent = `Горит ${n} из ${pts.length}`;
+      if (n < pts.length){ all[n].classList.add('next'); return; }
+      line(pts[n-1],pts[0]); $('#heartfill').classList.add('on'); $('.hint').textContent = 'Это наше сердце на новогоднем небе';
+      burst(W/2,H/2,90,true);
+      const t = setTimeout(finale, 2600); cleanup = () => clearTimeout(t);
+    };
+    el.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); el.onclick(); } };
+  });
+}
+
+/* 5. признание и ответ */
+const letter = `Ханифа, с Новым годом!
+Пусть в эту ночь тебя обнимает тепло, а каждое твоё желание найдёт дорогу к тебе.
+Мой самый главный подарок уже со мной. Это ты.
+Я хочу встречать с тобой все свои зимы.
+Люблю тебя.`;
+const answers = [
+  'С Новым годом, любимый! Твоя открытка растопила моё сердце. Я тебя очень люблю!',
+  'Ты мой самый лучший новогодний подарок. Люблю тебя!',
+  'Я тоже хочу встречать с тобой все зимы. Обнимаю крепко-крепко!'
+];
+const waLink = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+function tree(){
+  const lamps = [[100,62],[86,88],[118,92],[70,128],[102,120],[134,132],[56,172],[90,162],[122,176],[148,170],[104,146]];
+  return `<svg id="tree" viewBox="0 0 200 220" aria-hidden="true"><path fill="#1f8a70" d="M100 30 145 98H125L165 148H140L180 196H20L60 148H35L75 98H55Z"/><rect x="88" y="196" width="24" height="20" fill="#8a5a3b"/><path fill="none" stroke="#ffd27a" stroke-width="2" opacity=".6" d="M76 90q30 18 54-2M58 138q45 26 90-6M36 188q70 28 130-12"/>${lamps.map(([x,y],i)=>`<circle class="lamp" cx="${x}" cy="${y}" r="5.5" fill="${colors[i%5]}" style="animation-delay:${i*.19}s"/>`).join('')}<path class="top" fill="#ffd27a" d="${star(100,28,18)}"/></svg>`;
+}
+function finale(){
+  show = true;
+  scene(4, `<h1>Ханифа</h1>${tree()}<p class="letter"></p>
+   <div class="count"></div>
+   <button class="primary" id="reply">${icon('gift')} Дать ответ</button>`);
+  const p = $('.letter'); let i = calm ? letter.length : 0;
+  p.textContent = letter.slice(0,i);
+  const type = setInterval(() => { p.textContent = letter.slice(0,++i); if (i>=letter.length) clearInterval(type); }, 55);
+  const count = () => {
+    let s = Math.floor((new Date(2027,0,1) - Date.now())/1000);
+    if (s <= 0){ $('.count').innerHTML = '<div style="grid-column:1/-1"><b>С Новым 2027 годом!</b></div>'; return; }
+    $('.count').innerHTML = [[s/86400,'дней'],[s/3600%24,'часов'],[s/60%60,'минут'],[s%60,'секунд']].map(([v,l])=>`<div><b>${Math.floor(v)}</b><span>${l}</span></div>`).join('');
+  };
+  count(); const cd = setInterval(count,1000);
+  cleanup = () => { clearInterval(type); clearInterval(cd); };
+  $('#reply').onclick = reply;
+}
+function reply(){
+  scene(4, `<h2>Твой ответ</h2><p class="muted">Выбери слова, которые тебе ближе</p>
+    <div class="picks">${answers.map((a,i)=>`<button aria-pressed="${!i}" data-i="${i}">${icon('heart')}<span>${a}</span></button>`).join('')}</div>
+    <a class="btn primary" id="wa" target="_blank" rel="noopener" href="${waLink(answers[0])}">${icon('send')} Ответить в WhatsApp</a>
+    <p class="muted">Откроется WhatsApp с готовым текстом. Останется нажать кнопку отправки.</p>
+    <button id="copy">${icon('copy')} <span>Скопировать текст</span></button>
+    <button id="again">${icon('again')} Смотреть сначала</button>`);
+  let chosen = answers[0];
+  const picks = [...stage.querySelectorAll('.picks button')];
+  picks.forEach(b => b.onclick = () => { picks.forEach(o => o.setAttribute('aria-pressed', o===b)); chosen = answers[b.dataset.i]; $('#wa').href = waLink(chosen); $('#copy span').textContent = 'Скопировать текст'; });
+  $('#wa').onclick = () => burst(W/2,H*.6,60,true);
+  $('#copy').onclick = () => {
+    const fail = () => { const r = document.createRange(); r.selectNodeContents(stage.querySelector('.picks [aria-pressed=true] span')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#copy span').textContent = 'Текст выделен, скопируй его'; };
+    navigator.clipboard ? navigator.clipboard.writeText(chosen).then(() => $('#copy span').textContent = 'Скопировано', fail) : fail();
+  };
+  $('#again').onclick = intro;
+}
+intro();
+</script>
+</body>
+</html>

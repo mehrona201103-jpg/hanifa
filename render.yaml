@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: otkrytka-hanifa
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./public
