@@ -16,7 +16,7 @@
 --script:'Marck Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(120% 80% at 50% 0%,var(--plum),var(--night) 65%) fixed var(--night);color:var(--snow);font:16px/1.55 var(--sans);overflow-x:hidden}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--plum),var(--night) 65%) no-repeat var(--night);color:var(--snow);font:16px/1.55 var(--sans);overflow-x:hidden}
 canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{z-index:0}#fx{z-index:5}
 main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding-block:64px 40px;padding-inline:16px}
@@ -90,6 +90,25 @@ button:hover,.btn:hover{transform:translateY(-2px)}button:active,.btn:active{tra
 .picks button{border-radius:18px;font-weight:400;text-align:left;justify-content:flex-start}
 .picks button[aria-pressed=true]{border-color:var(--rose);background:rgba(255,93,143,.22)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+/* объём и плавность */
+main{perspective:1100px}
+.scene{animation:enter3d .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter3d{from{opacity:0;transform:translateZ(-260px) rotateY(-55deg)}}
+.scene>*{animation:rise .7s .15s cubic-bezier(.2,.9,.3,1.3) backwards}
+.scene>:nth-child(2){animation-delay:.28s}.scene>:nth-child(3){animation-delay:.41s}.scene>:nth-child(4){animation-delay:.54s}.scene>:nth-child(n+5){animation-delay:.67s}
+@keyframes rise{from{opacity:0;translate:0 28px;scale:.9}}
+.scene>h1{animation:rise .7s .15s backwards,shine 4s linear infinite}
+.scene>#env{animation:sway 5s .2s ease-in-out infinite;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
+@keyframes sway{0%,100%{translate:0 0;rotate:y -20deg}50%{translate:0 -14px;rotate:y 20deg}}
+.scene>#sky-map{animation:tilt3d 7s ease-in-out infinite}
+@keyframes tilt3d{0%,100%{transform:perspective(900px) rotateY(-9deg) rotateX(5deg)}50%{transform:perspective(900px) rotateY(9deg) rotateX(-3deg)}}
+.riddle button,.picks button{box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.riddle button:active,.picks button:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.primary{position:relative;animation:none;box-shadow:0 7px 0 #8d2457,0 12px 30px rgba(255,93,143,.45)}
+.primary::after{content:"";position:absolute;inset:-7px;border-radius:50px;border:2px solid var(--rose);animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.9;scale:.95}to{opacity:0;scale:1.12}}
+#tree{width:min(300px,84vw);aspect-ratio:4/5;touch-action:pan-y;cursor:grab}
 </style>
 
 </head>
@@ -134,7 +153,7 @@ let W, H, flakes = [], stars = [], parts = [], rockets = [], show = false;
 function resize(){
   const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight;
   for (const c of [sky,fx]){ c.width = W*d; c.height = H*d; c.getContext('2d').setTransform(d,0,0,d,0,0); }
-  flakes = Array.from({length: calm?30:110}, () => ({x:rnd(0,W), y:rnd(0,H), r:rnd(1,4.5), v:rnd(.3,1.4), p:rnd(0,6)}));
+  flakes = Array.from({length: calm?30:130}, (_,i) => ({x:rnd(0,W), y:rnd(0,H), z: i<8 ? rnd(1.5,2) : rnd(.25,1), p:rnd(0,6)})).sort((a,b)=>a.z-b.z);
   stars = Array.from({length:90}, () => ({x:rnd(0,W), y:rnd(0,H*.7), r:rnd(.4,1.4), p:rnd(0,6)}));
 }
 addEventListener('resize', resize); resize();
@@ -150,26 +169,46 @@ function heartPath(g,x,y,s){
   g.bezierCurveTo(x+s*.7,y-s*1.1,x+s*1.4,y-s*.1,x,y+s*.8); g.fill();
 }
 const colors = ['#ff5d8f','#ffd27a','#ffffff','#7fe3c5','#b79cff'];
+/* готовые спрайты: рисуются один раз, поэтому не тормозят */
+function sprite(size, draw){ const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; }
+const glows = colors.map(col => sprite(64, g => { const r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,'#fff'); r.addColorStop(.22,col); r.addColorStop(.45,col+'66'); r.addColorStop(1,col+'00'); g.fillStyle = r; g.fillRect(0,0,64,64); }));
+const hearts = [['#ffb3c9','#ff3d7a','#a30f45'],['#fff0c2','#ffc44d','#b87410'],['#ffffff','#d9ccff','#7d63d6']].map(c => sprite(128, g => {
+  const r = g.createRadialGradient(44,40,4,64,66,70); r.addColorStop(0,c[0]); r.addColorStop(.4,c[1]); r.addColorStop(1,c[2]);
+  g.shadowColor = c[1]; g.shadowBlur = 14; g.fillStyle = r; heartPath(g,64,64,44);
+  g.shadowBlur = 0; g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(43,44,13,7,-.7,0,7); g.fill(); }));
+const crystal = sprite(64, g => { g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.translate(32,32);
+  for (let i=0;i<6;i++){ g.rotate(Math.PI/3); g.beginPath(); g.moveTo(0,0); g.lineTo(0,-28); g.moveTo(0,-16); g.lineTo(7,-23); g.moveTo(0,-16); g.lineTo(-7,-23); g.stroke(); } });
+const soft = glows[2];
+function heart3d(g,x,y,s,a,k=0){ const w = s*2.9*Math.max(.15,Math.abs(Math.cos(a))); g.drawImage(hearts[k], x-w/2, y-s*1.45, w, s*2.9); }
+let lookX = 0, lookY = 0, camX = 0, camY = 0;
+addEventListener('pointermove', e => { lookX = e.clientX/innerWidth-.5; lookY = e.clientY/innerHeight-.5; }, {passive:true});
+addEventListener('deviceorientation', e => { if (e.gamma==null) return; lookX = Math.max(-.5,Math.min(.5,e.gamma/45)); lookY = Math.max(-.5,Math.min(.5,(e.beta-45)/60)); });
 function burst(x,y,n=40,hearts=false){
   if (calm) n = 8;
   const c = colors[Math.random()*colors.length|0];
   for (let i=0;i<n;i++){ const a = rnd(0,7), v = rnd(1,6);
-    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:1,c:hearts?colors[i%3]:c,h:hearts,s:rnd(4,9)}); }
+    if (parts.length < 320) parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:1,c:hearts?colors[i%3]:c,h:hearts,s:rnd(4,9)}); }
 }
-let last = 0;
+let last = 0, prev = 0;
 function loop(t){
+  const k = prev ? Math.min((t-prev)/16.7, 3) : 1; prev = t;
+  camX += (lookX-camX)*.05*k; camY += (lookY-camY)*.05*k;
   sg.clearRect(0,0,W,H);
   sg.fillStyle = '#fff';
   for (const s of stars){ sg.globalAlpha = .35+.35*Math.sin(t/600+s.p); sg.beginPath(); sg.arc(s.x,s.y,s.r,0,7); sg.fill(); }
-  sg.globalAlpha = .75; sg.strokeStyle = '#fff'; sg.lineWidth = 1;
-  for (const f of flakes){ f.y += f.v; f.x += Math.sin(t/900+f.p)*.5; if (f.y>H+9){ f.y=-9; f.x=rnd(0,W); } flake(sg,f); }
+  for (const f of flakes){
+    f.y += f.z*1.2*k; f.x += Math.sin(t/900+f.p)*f.z*.5*k; if (f.y>H+30){ f.y=-30; f.x=rnd(0,W); }
+    const x = f.x - camX*f.z*50, y = f.y - camY*f.z*30, d = f.z>1.4 ? f.z*13 : f.z*f.z*17+2;
+    sg.globalAlpha = f.z>1.4 ? .22 : .3+f.z*.55;
+    sg.drawImage(f.z>.6 && f.z<1.4 ? crystal : soft, x-d/2, y-d/2, d, d);
+  }
   fg.clearRect(0,0,W,H);
-  if (show && !calm && t-last > 650){ last = t; rockets.push({x:rnd(W*.1,W*.9), y:H, to:rnd(H*.08,H*.45)}); }
-  rockets = rockets.filter(r => { r.y -= 9; fg.fillStyle='#ffd27a'; fg.fillRect(r.x,r.y,2.5,12); if (r.y<r.to){ burst(r.x,r.y,55,Math.random()<.35); pop(); return false; } return true; });
+  if (show && !calm && t-last > 800){ last = t; rockets.push({x:rnd(W*.1,W*.9), y:H, to:rnd(H*.08,H*.45)}); }
+  rockets = rockets.filter(r => { r.y -= 9*k; fg.fillStyle='#ffd27a'; fg.fillRect(r.x,r.y,2.5,12); if (r.y<r.to){ burst(r.x,r.y,55,Math.random()<.35); pop(); return false; } return true; });
   parts = parts.filter(p => {
-    p.x+=p.vx; p.y+=p.vy; p.vy+=.07; p.vx*=.98; p.life-=.014; if (p.life<=0) return false;
-    fg.globalAlpha = p.life; fg.fillStyle = p.c;
-    if (p.h) heartPath(fg,p.x,p.y,p.s); else { fg.beginPath(); fg.arc(p.x,p.y,p.s/3.2,0,7); fg.fill(); }
+    p.x+=p.vx*k; p.y+=p.vy*k; p.vy+=.07*k; p.vx*=.98; p.life-=.014*k; if (p.life<=0) return false;
+    fg.globalAlpha = p.life;
+    if (p.h) heart3d(fg,p.x,p.y,p.s,p.life*9+p.s,Math.max(0,colors.indexOf(p.c))%3); else { const d = p.s*2.4; fg.drawImage(glows[Math.max(0,colors.indexOf(p.c))], p.x-d/2, p.y-d/2, d, d); }
     return true;
   });
   fg.globalAlpha = 1;
@@ -238,16 +277,17 @@ function catchGame(){
   scene(2, `<h2>Поймай моё сердце</h2><p>Води пальцем и собери ${GOAL} сердечек в подарок</p><div class="meter"><b></b></div><canvas id="catch" tabindex="0" aria-label="Игра: двигай подарок пальцем или стрелками и лови сердечки"></canvas><p class="hint" role="status">Поймано 0 из ${GOAL}</p>`);
   const c = $('#catch'), g = c.getContext('2d'), d = Math.min(devicePixelRatio||1,2);
   const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0);
-  let x = w/2, got = 0, items = [], tick = 0, id;
+  let x = w/2, got = 0, items = [], tick = 0, spawn = 0, id, before = 0;
   const move = e => { const r = c.getBoundingClientRect(); x = Math.max(36, Math.min(w-36, e.clientX-r.left)); };
   c.onpointermove = c.onpointerdown = move;
   c.onkeydown = e => { if (e.key==='ArrowLeft') x = Math.max(36,x-30); if (e.key==='ArrowRight') x = Math.min(w-36,x+30); e.preventDefault(); };
-  function frame(){
+  function frame(t){
+    const k = before ? Math.min((t-before)/16.7,3) : 1; before = t;
     g.clearRect(0,0,w,h);
-    if (tick++ % 38 === 0) items.push({x:rnd(24,w-24), y:-20, v:rnd(2,3.4), s:rnd(12,18), p:rnd(0,6)});
+    tick += k; spawn -= k; if (spawn <= 0 && (spawn = 38)) items.push({x:rnd(24,w-24), y:-20, v:rnd(2,3.4), s:rnd(12,18), p:rnd(0,6)});
     items = items.filter(o => {
-      o.y += o.v; o.x += Math.sin(tick/25+o.p)*.6;
-      g.fillStyle = '#ff5d8f'; g.shadowColor = '#ff5d8f'; g.shadowBlur = 16; heartPath(g,o.x,o.y,o.s); g.shadowBlur = 0;
+      o.y += o.v*k; o.x += Math.sin(tick/25+o.p)*.6*k;
+      heart3d(g,o.x,o.y,o.s*1.15,tick/22+o.p);
       if (o.y > h-62 && o.y < h-24 && Math.abs(o.x-x) < 46){
         got++; bell(72+got,.1,.7); const r = c.getBoundingClientRect(); burst(r.x+o.x, r.y+o.y, 16, true);
         $('.meter b').style.width = Math.min(100,got/GOAL*100)+'%'; $('.hint').textContent = `Поймано ${Math.min(got,GOAL)} из ${GOAL}`;
@@ -255,7 +295,9 @@ function catchGame(){
       }
       return o.y < h+30;
     });
+    g.fillStyle = '#14604d'; g.beginPath(); g.moveTo(x+34,h-46); g.lineTo(x+46,h-56); g.lineTo(x+46,h-18); g.lineTo(x+34,h-8); g.fill();
     g.fillStyle = '#1f8a70'; g.fillRect(x-34,h-46,68,38);
+    g.fillStyle = '#48c9a8'; g.beginPath(); g.moveTo(x-40,h-54); g.lineTo(x-28,h-63); g.lineTo(x+52,h-63); g.lineTo(x+40,h-54); g.fill();
     g.fillStyle = '#2aa888'; g.fillRect(x-40,h-54,80,13);
     g.fillStyle = '#ffd27a'; g.fillRect(x-5,h-54,10,46);
     g.strokeStyle = '#ffd27a'; g.lineWidth = 5; g.beginPath(); g.ellipse(x-11,h-60,11,6,.5,0,7); g.moveTo(x+22,h-60); g.ellipse(x+11,h-60,11,6,-.5,0,7); g.stroke();
@@ -303,9 +345,41 @@ const answers = [
   'Я тоже хочу встречать с тобой все зимы. Обнимаю крепко-крепко!'
 ];
 const waLink = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
-function tree(){
-  const lamps = [[100,62],[86,88],[118,92],[70,128],[102,120],[134,132],[56,172],[90,162],[122,176],[148,170],[104,146]];
-  return `<svg id="tree" viewBox="0 0 200 220" aria-hidden="true"><path fill="#1f8a70" d="M100 30 145 98H125L165 148H140L180 196H20L60 148H35L75 98H55Z"/><rect x="88" y="196" width="24" height="20" fill="#8a5a3b"/><path fill="none" stroke="#ffd27a" stroke-width="2" opacity=".6" d="M76 90q30 18 54-2M58 138q45 26 90-6M36 188q70 28 130-12"/>${lamps.map(([x,y],i)=>`<circle class="lamp" cx="${x}" cy="${y}" r="5.5" fill="${colors[i%5]}" style="animation-delay:${i*.19}s"/>`).join('')}<path class="top" fill="#ffd27a" d="${star(100,28,18)}"/></svg>`;
+function tree(){ return `<canvas id="tree" aria-label="Объёмная новогодняя ёлка, её можно крутить пальцем"></canvas>`; }
+function spinTree(){
+  const c = $('#tree'), g = c.getContext('2d'), d = Math.min(devicePixelRatio||1,2);
+  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0);
+  const needle = ['#0f6b52','#1f9a76','#5fd1a8'].map(col => sprite(32, q => { const r = q.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,col); r.addColorStop(.6,col+'cc'); r.addColorStop(1,col+'00'); q.fillStyle = r; q.fillRect(0,0,32,32); }));
+  const pts = [];
+  for (let i=0;i<620;i++){ const u = Math.sqrt((i+.5)/620), tier = 1 - ((u*5)%1)*.22; pts.push({a:i*2.39996, r:u*tier*rnd(.8,1), y:u, img:needle[i%3], s:rnd(13,21)}); }
+  for (let i=0;i<70;i++){ const u = i/70; pts.push({a:u*Math.PI*11, r:u*.98+.03, y:u*.96+.02, img:glows[1], s:16, b:i}); }
+  for (let i=0;i<34;i++){ const u = rnd(.2,.98); pts.push({a:rnd(0,7), r:u*.95, y:u, img:glows[[0,2,3,4][i%4]], s:27, b:i*2}); }
+  let turn = 0, speed = .012, drag = null, id, before = 0;
+  c.onpointerdown = e => drag = e.clientX;
+  c.onpointermove = e => { if (drag===null) return; speed = (e.clientX-drag)*.006; turn += speed; drag = e.clientX; };
+  c.onpointerup = c.onpointercancel = c.onpointerleave = () => drag = null;
+  function frame(t){
+    const k = before ? Math.min((t-before)/16.7,3) : 1; before = t;
+    turn += speed*k; speed += (.012-speed)*.03*k;
+    g.clearRect(0,0,w,h);
+    const R = w*.4, top = h*.13, H2 = h*.74;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(w/2,h*.94,R*.9,R*.16,0,0,7); g.fill();
+    g.fillStyle = '#6b4127'; g.fillRect(w/2-11,top+H2-4,22,h*.07);
+    for (const p of pts){ const a = p.a+turn; p.z = Math.sin(a)*p.r; p.px = w/2 + Math.cos(a)*p.r*R; p.py = top + p.y*H2 + p.z*R*.2; }
+    pts.sort((a,b) => a.z-b.z);
+    for (const p of pts){
+      const depth = 1 + p.z*.25, s = p.s*depth*(p.b===undefined ? 1 : .85+.25*Math.sin(t/260+p.b*1.7));
+      g.globalAlpha = Math.min(1,.68+p.z*.32);
+      g.drawImage(p.img, p.px-s/2, p.py-s/2, s, s);
+    }
+    g.globalAlpha = 1;
+    const s = 54 + Math.sin(t/300)*8; g.drawImage(glows[1], w/2-s/2, top-12-s/2, s, s);
+    g.fillStyle = '#ffe29a'; const half = Math.max(.2,Math.abs(Math.cos(turn*2))); g.beginPath();
+    for (let i=0;i<10;i++){ const a = i*Math.PI/5, r = i%2?7:18; g.lineTo(w/2+Math.sin(a)*r*half, top-12-Math.cos(a)*r); } g.fill();
+    id = requestAnimationFrame(frame);
+  }
+  id = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(id);
 }
 function finale(){
   show = true;
@@ -320,8 +394,8 @@ function finale(){
     if (s <= 0){ $('.count').innerHTML = '<div style="grid-column:1/-1"><b>С Новым 2027 годом!</b></div>'; return; }
     $('.count').innerHTML = [[s/86400,'дней'],[s/3600%24,'часов'],[s/60%60,'минут'],[s%60,'секунд']].map(([v,l])=>`<div><b>${Math.floor(v)}</b><span>${l}</span></div>`).join('');
   };
-  count(); const cd = setInterval(count,1000);
-  cleanup = () => { clearInterval(type); clearInterval(cd); };
+  count(); const cd = setInterval(count,1000), stopTree = spinTree();
+  cleanup = () => { clearInterval(type); clearInterval(cd); stopTree(); };
   $('#reply').onclick = reply;
 }
 function reply(){

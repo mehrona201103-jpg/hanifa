@@ -73,6 +73,46 @@ button:disabled{opacity:.5;cursor:default}
 .pick{width:100%;justify-content:flex-start;text-align:left;font-weight:400}
 .pick[aria-pressed=true]{background:var(--sun)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+/* объём и плавность */
+main{perspective:1100px}
+.card{animation:flipin .9s cubic-bezier(.2,.8,.25,1) both}
+@keyframes flipin{from{opacity:0;transform:translateZ(-240px) rotateY(75deg)}}
+.card>*{animation:pop .6s .2s cubic-bezier(.2,.9,.3,1.4) backwards}
+.card>:nth-child(2){animation-delay:.32s}.card>:nth-child(3){animation-delay:.44s}.card>:nth-child(4){animation-delay:.56s}.card>:nth-child(n+5){animation-delay:.68s}
+@keyframes pop{from{opacity:0;translate:0 24px;scale:.85}}
+.card>.qi{animation:coin 3s ease-in-out infinite}
+@keyframes coin{0%,100%{rotate:y -40deg;translate:0 0}50%{rotate:y 40deg;translate:0 -9px}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.card>#globe{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{rotate:y -16deg;translate:0 0}50%{rotate:y 16deg;translate:0 -10px}}
+#globe .deep{animation:depth 5s ease-in-out infinite}
+@keyframes depth{0%,100%{transform:translateX(8px)}50%{transform:translateX(-8px)}}
+.tile .a{box-shadow:0 6px 0 var(--ink);background:linear-gradient(145deg,#46c08a,#1f7a50)}
+.tile .b{box-shadow:0 6px 0 var(--ink)}
+.disc{position:relative;transform:rotateX(34deg);transform-style:preserve-3d}
+.wheelbox{perspective:800px}
+.disc b{position:absolute;inset:2.5%;border-radius:50%;background:#0c2c30}
+#wheel{position:relative;transform-origin:50% 50%}
+.pin{z-index:2;top:14px}
+.stagebox{height:210px;width:100%;perspective:700px;display:grid;place-items:center}
+#box{position:relative;width:130px;height:130px;border:0;background:none;box-shadow:none;padding:0;animation:none;transform-style:preserve-3d}
+#box:active{transform:none;box-shadow:none}
+.cube,.lid{position:absolute;inset:0;transform-style:preserve-3d}
+#box i{position:absolute;left:0;top:0;width:130px;height:130px;border:3px solid var(--ink);background:linear-gradient(90deg,transparent 42%,#ffc83d 42% 58%,transparent 58%),var(--c)}
+.f1{--c:#d6306c;transform:translateZ(65px)}.f2{--c:#a31f52;transform:rotateY(90deg) translateZ(65px)}.f3{--c:#8c1946;transform:rotateY(180deg) translateZ(65px)}.f4{--c:#b8265e;transform:rotateY(-90deg) translateZ(65px)}
+#box .f5{--c:#5c0f2e;transform:rotateX(-90deg) translateZ(65px)}
+.lid{transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+#box .lid i{height:34px;width:142px;left:-6px;top:-12px}
+.lid .f1{transform:translateZ(71px)}.lid .f2{transform:rotateY(90deg) translateZ(71px)}.lid .f3{transform:rotateY(180deg) translateZ(71px)}.lid .f4{transform:rotateY(-90deg) translateZ(71px)}
+#box .lid .f6{--c:#e85a8c;height:142px;top:-83px;transform:rotateX(90deg)}
+.spin3d{width:130px;height:130px;transform-style:preserve-3d;transform:rotateX(-22deg)}
+#box{animation:turn 6s linear infinite}
+@keyframes turn{to{transform:rotateY(360deg)}}
+#box.open{animation:turn 2.4s linear infinite}
+#box.open .lid{transform:translateY(-95px) rotateY(200deg) rotateZ(14deg)}
+#garland i{animation:swing 2s ease-in-out infinite alternate,twinkle 1.2s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.55}}
 </style>
 </head>
 <body>
@@ -90,6 +130,7 @@ button:disabled{opacity:.5;cursor:default}
 </svg>
 <div id="garland" aria-hidden="true"></div>
 <button id="sound" aria-label="Включить музыку"><svg class="i"><use href="#off"/></svg></button>
+<canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main id="stage"></main>
 <script>
@@ -108,21 +149,40 @@ function scene(html){
 }
 $('#garland').innerHTML = Array.from({length:13},(_,i)=>`<i style="background:${colors[i%5]};animation-delay:${-i*.23}s"></i>`).join('');
 
+/* объёмный снег: близкие снежинки крупнее и быстрее */
+const sky = $('#sky'), sg = sky.getContext('2d'); let SW, SH, flakes = [], prev = 0, look = 0, cam = 0;
+const dot = document.createElement('canvas'); dot.width = dot.height = 64;
+{ const q = dot.getContext('2d'), r = q.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,'#fff'); r.addColorStop(.45,'#bfe3f2'); r.addColorStop(1,'rgba(127,196,224,0)'); q.fillStyle = r; q.fillRect(0,0,64,64); }
+function skySize(){ const d = Math.min(devicePixelRatio||1,2); SW = innerWidth; SH = innerHeight; sky.width = SW*d; sky.height = SH*d; sg.setTransform(d,0,0,d,0,0);
+  flakes = Array.from({length:calm?15:60},()=>({x:rnd(0,SW),y:rnd(0,SH),z:rnd(.3,1.3),p:rnd(0,6)})); }
+addEventListener('resize',skySize); skySize();
+addEventListener('pointermove', e => look = e.clientX/innerWidth-.5, {passive:true});
+addEventListener('deviceorientation', e => { if (e.gamma!=null) look = Math.max(-.5,Math.min(.5,e.gamma/45)); });
+function snowfall(t){
+  const k = prev ? Math.min((t-prev)/16.7,3) : 1; prev = t; cam += (look-cam)*.05*k;
+  sg.clearRect(0,0,SW,SH);
+  for (const f of flakes){ f.y += f.z*1.1*k; f.x += Math.sin(t/800+f.p)*f.z*.6*k; if (f.y>SH+20){ f.y = -20; f.x = rnd(0,SW); }
+    const s = f.z*f.z*13+4; sg.drawImage(dot, f.x-cam*f.z*60-s/2, f.y-s/2, s, s); }
+  requestAnimationFrame(snowfall);
+}
+requestAnimationFrame(snowfall);
+
 /* конфетти */
-const cv = $('#fx'), g = cv.getContext('2d'); let bits = [], running = false;
-function size(){ cv.width = innerWidth; cv.height = innerHeight; } addEventListener('resize',size); size();
+const cv = $('#fx'), g = cv.getContext('2d'); let bits = [], running = false, was = 0;
+function size(){ const d = Math.min(devicePixelRatio||1,2); cv.width = innerWidth*d; cv.height = innerHeight*d; g.setTransform(d,0,0,d,0,0); } addEventListener('resize',size); size();
 function confetti(x,y,n=60){
-  for (let i=0;i<(calm?8:n);i++) bits.push({x,y,vx:rnd(-6,6),vy:rnd(-11,-2),a:rnd(0,6),s:rnd(6,11),c:colors[i%5]});
+  for (let i=0;i<(calm?8:n) && bits.length<300;i++) bits.push({x,y,vx:rnd(-6,6),vy:rnd(-11,-2),a:rnd(0,6),s:rnd(6,11),c:colors[i%5]});
   if (!running){ running = true; requestAnimationFrame(draw); }
 }
-function draw(){
-  g.clearRect(0,0,cv.width,cv.height);
+function draw(t){
+  const k = was ? Math.min((t-was)/16.7,3) : 1; was = t;
+  g.clearRect(0,0,innerWidth,innerHeight);
   bits = bits.filter(b => {
-    b.x += b.vx; b.y += b.vy; b.vy += .25; b.vx *= .98; if (b.vy > 3.5) b.vy = 3.5; b.a += .15;
+    b.x += b.vx*k; b.y += b.vy*k; b.vy += .25*k; b.vx *= .98; if (b.vy > 3.5) b.vy = 3.5; b.a += .15*k;
     g.save(); g.translate(b.x,b.y); g.rotate(b.a); g.fillStyle = b.c; g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2*Math.abs(Math.cos(b.a*1.7))+1); g.restore();
-    return b.y < cv.height+20;
+    return b.y < innerHeight+20;
   });
-  running = bits.length > 0; if (running) requestAnimationFrame(draw);
+  running = bits.length > 0; if (running) requestAnimationFrame(draw); else was = 0;
 }
 const burstAt = (el,n) => { const r = el.getBoundingClientRect(); confetti(r.x+r.width/2, r.y+r.height/2, n); };
 
@@ -151,14 +211,15 @@ function globe(){
   scene(`<h1>${[...'Шукрона'].map((c,i)=>`<span style="animation-delay:${i*.12}s">${c}</span>`).join('')}</h1>
   <p>Тебе посылка из зимы. Потряси шар, нажав на него 5 раз.</p>
   <button id="globe" aria-label="Потрясти снежный шар"><svg viewBox="0 0 240 270">
-   <defs><clipPath id="in"><circle cx="120" cy="115" r="103"/></clipPath></defs>
-   <circle cx="120" cy="115" r="105" fill="#9fd8ef"/>
+   <defs><clipPath id="in"><circle cx="120" cy="115" r="103"/></clipPath><radialGradient id="air" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9fbff"/><stop offset=".6" stop-color="#8fcfea"/><stop offset="1" stop-color="#3d7fa8"/></radialGradient><radialGradient id="glass" cx=".4" cy=".35" r=".65"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".92" stop-color="#1d5d80" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></radialGradient><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#b9540a"/><stop offset=".35" stop-color="#ffb35c"/><stop offset="1" stop-color="#a84a05"/></linearGradient></defs>
+   <ellipse cx="120" cy="262" rx="104" ry="8" fill="#123f45" opacity=".22"/><circle cx="120" cy="115" r="105" fill="url(#air)"/>
    <g clip-path="url(#in)"><ellipse cx="120" cy="215" rx="140" ry="50" fill="#fff"/>
-    <path d="M70 175v-52l40-34 40 34v52Z" fill="#c92a62" stroke="#123f45" stroke-width="4"/><path d="m60 126 50-44 50 44" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <g class="deep"><path d="M150 145v30l18-9v-32Z" fill="#8c1946" stroke="#123f45" stroke-width="4"/><path d="M70 175v-52l40-34 40 34v52Z" fill="#c92a62" stroke="#123f45" stroke-width="4"/><path d="m60 126 50-44 50 44" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
     <rect x="85" y="130" width="24" height="24" fill="#ffc83d" stroke="#123f45" stroke-width="3"/><rect x="120" y="140" width="20" height="35" fill="#123f45"/>
-    <use href="#tree" x="148" y="105" width="62" height="78"/>${snow}</g>
+    <use href="#tree" x="148" y="105" width="62" height="78"/></g>${snow}</g>
+   <circle cx="120" cy="115" r="103" fill="url(#glass)"/>
    <circle cx="120" cy="115" r="105" fill="none" stroke="#123f45" stroke-width="5"/><path d="M45 90q10-45 55-62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
-   <path d="M52 205h136l20 55H32Z" fill="#ff8a1f" stroke="#123f45" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M52 205h136l20 55H32Z" fill="url(#wood)" stroke="#123f45" stroke-width="5" stroke-linejoin="round"/>
   </svg></button><p class="note" role="status">Осталось: 5</p>`);
   let n = 0;
   $('#globe').onclick = e => {
@@ -214,7 +275,7 @@ const wishes = [['star','Пусть мечта, о которой ты молч�
 function wheel(){
   const P = (a,r) => [100+r*Math.sin(a*Math.PI/180), 100-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
   const slices = wishes.map(([ic],i) => { const [x,y] = P(i*60+30,62); return `<path d="M100 100L${P(i*60,95)}A95 95 0 0 1 ${P(i*60+60,95)}Z" fill="${['#ff8a1f','#fffdf8','#2f9e6b','#c92a62','#3a86c8','#ffc83d'][i]}" stroke="#123f45" stroke-width="3"/><circle cx="${x}" cy="${y}" r="20" fill="#fffdf8"/><use href="#${ic}" x="${x-15}" y="${y-15}" width="30" height="30"/>`; }).join('');
-  scene(`<h2>Колесо пожеланий</h2><p>Крути 3 раза и забирай пожелания на 2027 год</p><div class="wheelbox"><svg id="wheel" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="13" fill="#123f45"/></svg><i class="pin"></i></div><button class="go" id="spin">Крутить</button><ul class="wishes" aria-live="polite"></ul>`);
+  scene(`<h2>Колесо пожеланий</h2><p>Крути 3 раза и забирай пожелания на 2027 год</p><div class="wheelbox"><div class="disc">${[18,15,12,9,6,3].map(z=>`<b style="transform:translateZ(-${z}px)"></b>`).join('')}<svg id="wheel" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="13" fill="#123f45"/></svg></div><i class="pin"></i></div><button class="go" id="spin">Крутить</button><ul class="wishes" aria-live="polite"></ul>`);
   const left = [0,1,2,3,4,5]; let turn = 0, angle = 0;
   $('#spin').onclick = () => {
     const i = left.splice(Math.random()*left.length|0,1)[0]; turn++;
@@ -233,11 +294,11 @@ function wheel(){
 function balloons(){
   for (let i=0;i<(calm?0:14);i++){
     const c = colors[i%5];
-    document.body.insertAdjacentHTML('beforeend', `<svg class="balloon" viewBox="0 0 54 120" style="left:${rnd(0,86)}vw;animation-duration:${rnd(6,11)}s;animation-delay:${rnd(0,4)}s"><ellipse cx="27" cy="32" rx="25" ry="30" fill="${c}" stroke="#123f45" stroke-width="2.500"/><path d="m27 62-5 8h10Z" fill="${c}"/><path d="M27 70q-12 16 0 26t0 22" fill="none" stroke="#123f45" stroke-width="1.5"/><ellipse cx="17" cy="21" rx="6" ry="10" fill="#fff" opacity=".6"/></svg>`);
+    document.body.insertAdjacentHTML('beforeend', `<svg class="balloon" viewBox="0 0 54 120" style="left:${rnd(0,86)}vw;animation-duration:${rnd(6,11)}s;animation-delay:${rnd(0,4)}s"><defs><radialGradient id="b${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="#123f45"/></radialGradient></defs><ellipse cx="27" cy="32" rx="25" ry="30" fill="url(#b${i})" stroke="#123f45" stroke-width="2.500"/><path d="m27 62-5 8h10Z" fill="${c}"/><path d="M27 70q-12 16 0 26t0 22" fill="none" stroke="#123f45" stroke-width="1.5"/><ellipse cx="17" cy="21" rx="6" ry="10" fill="#fff" opacity=".6"/></svg>`);
   }
 }
 function gift(){
-  scene(`<h2>Главный подарок</h2><button id="box" aria-label="Открыть подарок"><svg viewBox="0 0 200 180"><rect x="30" y="80" width="140" height="95" rx="8" fill="#c92a62" stroke="#123f45" stroke-width="5"/><rect x="88" y="80" width="24" height="95" fill="#ffc83d"/><g class="lid"><rect x="18" y="55" width="164" height="30" rx="7" fill="#e0447a" stroke="#123f45" stroke-width="5"/><rect x="88" y="55" width="24" height="30" fill="#ffc83d"/><path d="M100 54C65 56 45 10 75 16s25 38 25 38Zm0 0c35 2 55-44 25-38s-25 38-25 38Z" fill="#ffc83d" stroke="#123f45" stroke-width="4"/></g></svg></button><p>Нажми на коробку</p>`);
+  scene(`<h2>Главный подарок</h2><div class="stagebox"><div class="spin3d"><button id="box" aria-label="Открыть подарок"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></span><span class="lid"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f6"></i></span></button></div></div><p>Нажми на коробку</p>`);
   $('#box').onclick = e => {
     const el = e.currentTarget; if (el.classList.contains('open')) return;
     el.classList.add('open'); burstAt(el,160); [72,76,79,84].forEach((m,i)=>later(()=>ding(m,.15),i*160));
