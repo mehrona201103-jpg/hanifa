@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090410">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Ханифачка мая ❤️">
+<meta property="og:description" content="Я заглянул в своё сердце…">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cover.jpg">
+<title>Ханифачка мая ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff3756' d='M16 29 4 17C-6 6 8-2 16 7 24-2 38 6 28 17Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow:hidden;background:#07040d;height:100%;color:#fff4e9;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+main{isolation:isolate;display:grid;place-items:center;width:100%;height:100%;height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 56% at 50% 31%,#161334,transparent 85%),radial-gradient(ellipse 83% 48% at 50% 61%,#31051d,transparent 80%),#07040e;touch-action:manipulation}
+canvas,.screen{position:absolute;inset:0;width:100%;height:100%}
+canvas{pointer-events:none}
+.screen{display:grid;place-items:center;cursor:pointer}
+video{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16;object-fit:contain;mask-image:linear-gradient(transparent 0%,#000 8%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+@media(min-aspect-ratio:10/16){
+ video{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+}
+@media(min-aspect-ratio:1/1){
+ main:before{content:"";position:absolute;inset:0;opacity:.29;background:url(cover.jpg) 50% 50% / min(100%,120vh) auto no-repeat;filter:blur(85px);transform:scale(1.35)}
+}
+.tool{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .45s ease,transform .45s ease;max-width:100%;user-select:none}
+#tools{top:max(17px,env(safe-area-inset-top));right:max(17px,env(safe-area-inset-right))}
+button,a{color:inherit;touch-action:manipulation}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffe2d430;background:linear-gradient(145deg,#ffe0ea17,#ffe6f105),#0d07183d;box-shadow:0 5px 25px #19051918,inset 0 1px 2px #ffffff0d;border-radius:99px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0;min-width:44px;height:44px;font:inherit;font-weight:480;letter-spacing:.01em;transition:transform .18s,border-color .18s}
+button:hover,button:focus-visible{border-color:#fff5d6a6}
+button:focus-visible{outline:2px solid #ffdcae;outline-offset:4px}
+button:active{transform:scale(.94)}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#sound span{font-size:14px;margin-right:1px}
+#sound[data-muted=true]{padding:0 16px}
+#sound[data-muted=false] .off,#sound[data-muted=true] .on,#sound[data-muted=false] span,#pause[data-paused=false] .play,#pause[data-paused=true] .pause{display:none}
+.dim #tools:not(:focus-within):not(:hover){opacity:.34}
+#center{top:50%;left:50%;transform:translate(-50%,-50%);display:none}
+#center button{width:74px;height:74px;border-color:#fff4db78;background:#15041385;box-shadow:0 0 42px #fe43692e}
+#center svg{fill:#fff2e2;stroke:none;width:31px;height:31px;margin-left:3px}
+.wait #center{display:flex}
+#fallback{position:absolute;z-index:5;bottom:max(40px,env(safe-area-inset-bottom));display:none;font-size:16px;border-radius:25px;padding:13px 23px;background:#300d29}
+.error #fallback{display:block}.error .tool{display:none}
+.sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="card">
+<h1 class="sr">Ханифачка мая ❤️</h1>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="screen" id="screen">
+<video loop muted playsinline webkit-playsinline preload="auto" poster="cover.jpg" id="film" src="heart.mp4" aria-label="Я заглянул в своё сердце… Ханифачка мая ❤️ Там живёшь только ты. Как же я люблю твой смех… В твоих объятиях я дома. И с каждым ударом люблю тебя сильнее.">Ханифачка мая ❤️</video>
+</div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div id="tools" class="tool">
+<button id="sound" type="button" aria-label="Включить звук" data-muted="true">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15.4 8.4a5 5 0 0 1 0 7.2m2.9-10.1a9 9 0 0 1 0 13"/></svg><span>Включить звук</span></button>
+<button id="pause" type="button" aria-label="Пауза" data-paused="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5.5v13m8-13v13" stroke-width="2.5"/><path class="play" d="M6 4 19 12 6 20Z" fill="currentColor"/></svg></button>
+</div>
+<div class="tool" id="center"><button type="button" aria-label="Смотреть со звуком"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4Q5 2 7 3L21 11Q22.5 12 21 13L7 21Q5 22 5 20Z"/></svg></button></div>
+<a id="fallback" href="heart.mp4">Открыть видео ❤️</a>
+</main>
+<script>
+'use strict'
+const get=id=>document.getElementById(id),card=get('card'),film=get('film'),pauseBtn=get('pause'),sound=get('sound'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const sky=get('sky'),sparks=get('sparks'),ctx=sky.getContext('2d'),fx=sparks.getContext('2d')
+let wait=false,dim,wasPlaying=false,awake=false,raf=0,last=0,stars=[],particles=[],width,height
+function flash(){
+  window.clearTimeout(dim)
+  card.classList.remove('dim')
+  if(!film.paused&&!film.muted) dim=setTimeout(()=>card.classList.add('dim'),2150)
+}
+function sync(){
+  pauseBtn.dataset.paused=film.paused
+  pauseBtn.setAttribute('aria-label',film.paused?'Смотреть':'Пауза')
+  sound.dataset.muted=film.muted
+  sound.setAttribute('aria-label',film.muted?'Включить звук':'Выключить звук')
+  card.classList.toggle('wait',wait&&film.paused)
+  flash()
+}
+function play(){
+  const pending=film.play()
+  if(pending)pending.then(()=>{wait=false;sync()}).catch(e=>{if(e.name!=='AbortError'){wait=true;sync()}})
+}
+function toggle(){
+  wait=false
+  if(film.paused)play()
+  else film.pause()
+  sync()
+}
+function music(on){
+  film.muted=!on
+  if(on&&film.paused)play()
+  sync()
+}
+sound.onclick=()=>music(film.muted)
+pauseBtn.onclick=toggle
+get('center').onclick=()=>music(true)
+get('screen').onclick=e=>{
+  if(film.muted)music(true)
+  else if(film.paused)play()
+  burst(e.clientX,e.clientY)
+  flash()
+}
+card.addEventListener('pointermove',flash,{passive:true})
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('button,a')||e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='KeyM')music(film.muted)
+})
+film.addEventListener('error',()=>card.classList.add('error'))
+for(const event of ['volumechange','playing','pause'])film.addEventListener(event,sync)
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){wasPlaying=!film.paused;film.pause();cancelAnimationFrame(raf);raf=0}
+  else{if(wasPlaying)play();anim()}
+})
+function fit(){
+  width=card.clientWidth;height=card.clientHeight
+  const d=Math.min(devicePixelRatio||1,2)
+  for(let c of [sky,sparks]){c.width=width*d;c.height=height*d;c.getContext('2d').scale(d,d)}
+  stars=Array.from({length:Math.min(310,Math.ceil(width*height/3300))},()=>[Math.random()*width,Math.random()*height,Math.random(),Math.random()*6.28])
+  drawSky(0);anim()
+}
+function drawSky(s){
+  ctx.clearRect(0,0,width,height)
+  for(const [x,y,r,p] of stars){
+    const yy=(y+height-(s*(.8+r*2.4))%height)%height
+    ctx.globalAlpha=(.22+r*.58)*(.64+.35*Math.cos(s*(.6+r)+p))
+    ctx.fillStyle=p<1.1?'#adc1ff':p<3.6?'#ffc4ac':'#ffcce0'
+    ctx.beginPath();ctx.arc(x,yy,.4+r*r*1.12,0,2*Math.PI);ctx.fill()
+    if(r>.95){ctx.globalAlpha*=.22;ctx.beginPath();ctx.arc(x,yy,3.7,0,2*Math.PI);ctx.fill()}
+  }
+}
+function burst(x,y){
+  if(reduced)return
+  const at=performance.now()
+  for(let i=0;i<50;i++){
+    const a=(i+Math.random()*.63)*Math.PI*2/50,r=5+Math.random()*2.9
+    particles.push([x,y,at,r*16*Math.sin(a)**3,-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)),Math.random()])
+  }
+  particles=particles.slice(-150);anim()
+}
+function frame(t){
+  raf=0;if(document.hidden)return
+  if(t-last>42){if(!reduced)drawSky(t*.001);last=t}
+  if(awake||particles.length){
+    fx.clearRect(0,0,width,height)
+    particles=particles.filter(p=>t-p[2]<1420)
+    for(const [x,y,at,dx,dy,b] of particles){
+      const k=Math.max(0,(t-at)/1420),v=1-(1-k)**4
+      fx.globalAlpha=Math.min(1,k*12)*(1-k*k)
+      fx.fillStyle=b>.6?'#ffe9ad':'#ff8396'
+      fx.beginPath();fx.arc(x+dx*v,y+dy*v-64*k*k,.6+b*1.64,0,Math.PI*2);fx.fill()
+    }
+    awake=particles.length>0
+  }
+  if(!reduced||particles.length)anim()
+}
+function anim(){if(!raf&&!document.hidden&&!reduced)raf=requestAnimationFrame(frame)}
+window.addEventListener('resize',fit)
+fit();film.muted=true
+if(!reduced)play()
+else wait=true
+if(film.error)card.classList.add('error')
+sync()
+</script>
+</body></html>

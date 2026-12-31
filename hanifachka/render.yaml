@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: hanifachka-maya
+    runtime: static
+    buildCommand: test -s public/index.html && test -s public/heart.mp4 && test -s public/cover.jpg
+    staticPublishPath: ./public
