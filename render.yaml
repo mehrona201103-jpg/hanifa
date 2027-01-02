@@ -1,6 +1,18 @@
 services:
   - type: web
-    name: otkrytka-hanifa
     runtime: static
-    buildCommand: ""
-    staticPublishPath: ./public
+    name: astra-tech-khujand
+    branch: astra-tech
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
